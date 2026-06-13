@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Libro de Fotos Responsivo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f3e8dc;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family:Georgia, serif;
+
+    padding:10px;
+}
+
+/* LIBRO */
+
+.book{
+
+    position:relative;
+
+    width:min(900px,95vw);
+
+    aspect-ratio:900/550;
+
+    perspective:3000px;
+
+}
+
+/* PAGINAS */
+
+.page{
+
+    position:absolute;
+
+    width:50%;
+    height:100%;
+
+    top:0;
+    left:50%;
+
+    transform-origin:left;
+
+    transform-style:preserve-3d;
+
+    transition:1s;
+
+}
+
+.page.flipped{
+
+    transform:rotateY(-180deg);
+
+}
+
+/* CARAS */
+
+.front,
+.back{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    top:0;
+    left:0;
+
+    backface-visibility:hidden;
+
+    overflow:hidden;
+
+    border:1px solid #c9b6a5;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.front{
+
+    background:white;
+
+
+}
+
+.back{
+
+    background:#fffaf5;
+
+    transform:rotateY(180deg);
+
+}
+
+/* CONTENIDO */
+
+.page-content{
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center; /* centra vertical */
+    align-items: center; /* centra horizontal */
+
+    text-align: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    overflow-wrap: break-word; /* rompe palabras largas */
+    word-wrap: break-word;
+}
+
+.page-content p{
+
+    width:100%;
+
+    color:#5a4639;
+
+    overflow-wrap:break-word;
+
+    text-align:center;
+
+}
+
+img{
+
+    width:100%;
+
+    height:70%;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+}
+
+h1,h2,h3{
+
+    text-align:center;
+
+}
+
+p{
+
+    font-size:18px;
+
+    line-height:1.5;
+
+}
+
+/* PORTADAS */
+
+.cover{
+
+    background:
+    linear-gradient(
+        135deg,
+        #c89f86,
+        #9b6a4d
+    );
+    
+
+}
+
+.cover h1,
+.cover h2,
+.cover h3,
+.cover p{
+
+    color:white;
+
+}
+/* JUSTIFICAR TEXTO DE LA ULTIMA HOJA */
+
+#p5 .back p{
+    text-align: justify;
+    text-align-last:center;
+    line-height:1.8;
+}
+
+/* BOTONES */
+
+.controls{
+
+    position:absolute;
+
+    width:100%;
+
+    left:0;
+
+    bottom:-75px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+}
+
+button{
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#9b6a4d;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+}
+
+button:hover{
+
+    background:#7b4b35;
+
+}
+
+/* TABLET */
+
+@media(max-width:768px){
+
+.book{
+
+    width:95vw;
+
+}
+
+img{
+
+    height:60%;
+
+}
+
+p{
+
+    font-size:15px;
+
+}
+
+h2{
+
+    font-size:22px;
+
+}
+
+h3{
+
+    font-size:18px;
+
+}
+
+button{
+
+    padding:10px 18px;
+
+    font-size:14px;
+
+}
+
+}
+
+/* CELULAR */
+
+@media(max-width:480px){
+
+body{
+
+    padding:5px;
+
+}
+
+.book{
+
+    width:100vw;
+
+}
+
+.page-content{
+
+    padding:12px;
+
+}
+
+img{
+
+    height:55%;
+
+}
+
+p{
+
+    font-size:13px;
+
+}
+
+h2{
+
+    font-size:18px;
+
+}
+
+h3{
+
+    font-size:16px;
+
+}
+
+.controls{
+
+    bottom:-65px;
+
+    gap:10px;
+
+}
+
+button{
+
+    padding:8px 14px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+<!-- PAGINA 1 -->
+
+<div class="page" id="p1" style="z-index:4;">
+
+<div class="front cover">
+
+<div class="page-content">
+
+<h2>LO QUE MI REINA PIDE</h2>
+
+<p>Mi reina lo recibe</p>
+
+</div>
+
+</div>
+
+<div class="back">
+
+<div class="page-content">
+
+<img src="img/1.jpeg">
+
+<p>Otro recuerdo hermoso juntos</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGINA 2 -->
+
+<div class="page" id="p2" style="z-index:3;">
+
+<div class="front">
+
+<div class="page-content">
+
+<img src="img/2.jpeg">
+
+<p>Haciendo segundo a sus locuras</p>
+
+</div>
+
+</div>
+
+<div class="back">
+
+<div class="page-content">
+
+<img src="img/3.jpeg">
+
+<p>Cada foto es un recuerdo bello</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGINA 3 -->
+
+<div class="page" id="p3" style="z-index:2;">
+
+<div class="front">
+
+<div class="page-content">
+
+<img src="img/4.jpeg">
+
+<p>Siempre habrá nuevos recuerdos por crear</p>
+
+</div>
+
+</div>
+
+<div class="back">
+
+<div class="page-content">
+
+<img src="img/5.jpeg">
+
+<p>Gracias por cada momento vivido.</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGINA 4 -->
+
+<div class="page" id="p4" style="z-index:1;">
+
+<div class="front">
+
+<div class="page-content">
+
+<img src="img/6.jpeg">
+
+<p>La princesa mas hermosa</p>
+
+</div>
+
+</div>
+
+<div class="back">
+
+<div class="page-content">
+
+<img src="img/7.jpeg">
+
+<p>La mas consentida y mimada</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGINA FINAL -->
+
+<div class="page" id="p5" style="z-index:0;">
+
+<div class="front">
+
+<div class="page-content">
+
+<img src="img/8.jpeg">
+
+<p>Mi mujer</p>
+
+</div>
+
+</div>
+
+<div class="back cover">
+
+<div class="page-content">
+
+<h3>❤️ FELICES 7 MESES MI AMOR ❤️</h3>
+
+<p>
+Hoy cumplimos 7 meses mi amor,
+estos días han sido maravillosos y solo espero que sigamos compartiendo muchísimos más.
+
+Me sorprende lo rápido que se ha pasado el tiempo.
+
+Cada día a su lado es un regalo y me siento muy afortunado de tenerla en mi vida.
+
+Gracias por ser tan especial y por hacerme tan feliz.
+
+La quiero con todo mi corazón.
+
+Feliz mesiversario mi reina ❤️
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- BOTONES -->
+
+<div class="controls">
+
+<button onclick="prevPage()">⬅ Anterior</button>
+
+<button onclick="nextPage()">Siguiente ➜</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const pages=document.querySelectorAll(".page");
+
+let currentPage=0;
+
+/* SIGUIENTE */
+
+function nextPage(){
+
+if(currentPage<pages.length){
+
+pages[currentPage].classList.add("flipped");
+
+pages[currentPage].style.zIndex=currentPage;
+
+currentPage++;
+
+}
+
+}
+
+/* ANTERIOR */
+
+function prevPage(){
+
+if(currentPage>0){
+
+currentPage--;
+
+pages[currentPage].classList.remove("flipped");
+
+pages[currentPage].style.zIndex=
+100-currentPage;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
