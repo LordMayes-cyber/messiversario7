@@ -1,718 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#f3e8dc">
-<title>Felices 7 meses, mi amor ❤️</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    background:#f3e8dc;
-    min-height:100vh;
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
-
-    font-family:Georgia, serif;
-
-    padding:10px;
-}
-
-/* LIBRO */
-
-.book{
-
-    position:relative;
-
-    width:min(900px,95vw);
-
-    aspect-ratio:900/550;
-
-    perspective:3000px;
-
-}
-
-/* PAGINAS */
-
-.page{
-
-    position:absolute;
-
-    width:50%;
-    height:100%;
-
-    top:0;
-    left:50%;
-
-    transform-origin:left;
-
-    transform-style:preserve-3d;
-
-    transition:1s;
-
-}
-
-.page.flipped{
-
-    transform:rotateY(-180deg);
-
-}
-
-/* CARAS */
-
-.front,
-.back{
-
-    position:absolute;
-
-    width:100%;
-    height:100%;
-
-    top:0;
-    left:0;
-
-    backface-visibility:hidden;
-
-    overflow:hidden;
-
-    border:1px solid #c9b6a5;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.2);
-
-}
-
-.front{
-
-    background:white;
-
-
-}
-
-.back{
-
-    background:#fffaf5;
-
-    transform:rotateY(180deg);
-
-}
-
-/* CONTENIDO */
-
-.page-content{
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    justify-content: center; /* centra vertical */
-    align-items: center; /* centra horizontal */
-
-    text-align: center;
-
-    padding: 20px;
-    box-sizing: border-box;
-
-    overflow-wrap: break-word; /* rompe palabras largas */
-    word-wrap: break-word;
-}
-
-.page-content p{
-
-    width:100%;
-
-    color:#5a4639;
-
-    overflow-wrap:break-word;
-
-    text-align:center;
-
-}
-
-img{
-
-    width:100%;
-
-    height:70%;
-
-    object-fit:cover;
-
-    border-radius:12px;
-
-}
-
-h1,h2,h3{
-
-    text-align:center;
-
-}
-
-p{
-
-    font-size:18px;
-
-    line-height:1.5;
-
-}
-
-/* PORTADAS */
-
-.cover{
-
-    background:
-    linear-gradient(
-        135deg,
-        #c89f86,
-        #9b6a4d
-    );
-    
-
-}
-
-.cover h1,
-.cover h2,
-.cover h3,
-.cover p{
-
-    color:white;
-
-}
-/* JUSTIFICAR TEXTO DE LA ULTIMA HOJA */
-
-#p5 .back p{
-    text-align: justify;
-    text-align-last:center;
-    line-height:1.8;
-}
-
-/* BOTONES */
-
-.controls{
-
-    margin-top:32px;
-
-    display:flex;
-
-    justify-content:center;
-
-    gap:20px;
-
-}
-
-button{
-
-    padding:12px 25px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#9b6a4d;
-
-    color:white;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-}
-
-button:hover{
-
-    background:#7b4b35;
-
-}
-
-/* TABLET */
-
-@media(max-width:768px){
-
-.book{
-
-    width:95vw;
-
-}
-
-img{
-
-    height:60%;
-
-}
-
-p{
-
-    font-size:15px;
-
-}
-
-h2{
-
-    font-size:22px;
-
-}
-
-h3{
-
-    font-size:18px;
-
-}
-
-button{
-
-    padding:10px 18px;
-
-    font-size:14px;
-
-}
-
-}
-
-/* CELULAR */
-
-@media(max-width:480px){
-
-body{
-
-    padding:5px;
-
-}
-
-.book{
-
-    width:100vw;
-
-}
-
-.page-content{
-
-    padding:12px;
-
-}
-
-img{
-
-    height:55%;
-
-}
-
-p{
-
-    font-size:13px;
-
-}
-
-h2{
-
-    font-size:18px;
-
-}
-
-h3{
-
-    font-size:16px;
-
-}
-
-}
-
-button{
-
-    touch-action:manipulation;
-
-}
-
-button:disabled{
-
-    opacity:.35;
-
-    cursor:default;
-
-}
-
-/* CELULAR EN VERTICAL: UNA PAGINA A LA VEZ, A TODO EL ANCHO */
-
-@media(max-width:700px) and (orientation:portrait){
-
-.book{
-
-    flex-shrink:0;
-
-    width:184vw;
-
-    aspect-ratio:184/122;
-
-    transform:translateX(-25%);
-
-    transition:transform .9s;
-
-}
-
-.book.izquierda{
-
-    transform:translateX(25%);
-
-}
-
-.page-content{
-
-    padding:20px;
-
-}
-
-img{
-
-    height:74%;
-
-}
-
-p{
-
-    margin-top:12px;
-
-    font-size:18px;
-
-}
-
-h2{
-
-    font-size:28px;
-
-}
-
-h3{
-
-    font-size:20px;
-
-}
-
-#p5 .back p{
-
-    font-size:16px;
-
-    line-height:1.6;
-
-    text-align:left;
-
-    text-align-last:left;
-
-}
-
-button{
-
-    padding:13px 22px;
-
-    font-size:16px;
-
-}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-.page,
-.book{
-
-    transition-duration:.01s;
-
-}
-
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c4826a">
+  <meta name="robots" content="noindex">
+  <title>Siete meses</title>
+  <meta name="description" content="Un libro de fotos para pasar con el dedo. La última página es una carta.">
+  <meta property="og:title" content="Siete meses">
+  <meta property="og:description" content="Un libro de fotos para pasar con el dedo. La última página es una carta.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario7/img/7.jpeg">
+  <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario7/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--letra);font-size:18px;line-height:1.65;overflow-wrap:break-word}
+    img{display:block;max-width:100%;height:auto}
+    h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+    h1,h2,h3{font-weight:400;text-wrap:balance}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    a{color:inherit;touch-action:manipulation}
+    ::selection{background:var(--acento);color:var(--fondo)}
+    :focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+    .foto button{display:block;width:100%;cursor:zoom-in}
+    .foto img{width:100%}
+    .carta p{text-wrap:pretty}
+    .carta p + p{margin-top:1.15em}
+    .visor{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--visor,var(--fondo));color:var(--visor-tinta,var(--tinta));overflow:hidden}
+    .visor::backdrop{background:var(--visor,var(--fondo))}
+    .pista{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+    .pista::-webkit-scrollbar{display:none}
+    .pista:focus-visible{outline:0}
+    .pista figure{flex:0 0 100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:calc(64px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));scroll-snap-align:center;scroll-snap-stop:always}
+    .pista img{width:100%;height:100%;object-fit:contain}
+    .pista figcaption{text-align:center;font-size:17px;line-height:1.4;max-width:34em;margin:0 auto}
+    .mando{position:absolute;width:48px;height:48px;display:grid;place-items:center}
+    .mando svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .mando:disabled{opacity:.25;cursor:default}
+    .cerrar{top:calc(8px + env(safe-area-inset-top));right:8px}
+    .antes{left:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+    /* Un libro en blanco: una foto por pagina y la carta al final. */
+    :root{--fondo:#c4826a;--tinta:#33211a;--acento:#8a4630;--visor:#fff;--letra:"Sorts Mill Goudy",Georgia,serif}
+    ::selection{color:#fff}
+    body{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:22px;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden}
+    .libro{position:relative;width:min(100%,76svh*.72,520px);perspective:1800px}
+    .pagina{background:#fff;padding:22px 22px 26px;margin-bottom:22px}
+    .js .libro{aspect-ratio:.72}
+    .js .pagina{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;transform-origin:left center;transition:transform .8s cubic-bezier(.45,.05,.2,1),opacity .25s .5s,visibility 0s .8s;backface-visibility:hidden;box-shadow:0 10px 30px rgb(70 25 10/.16)}
+    .js .pagina:not(.lejos){transition:transform .8s cubic-bezier(.45,.05,.2,1),opacity .2s,visibility 0s}
+    .js .pagina.lejos{box-shadow:none}
+    .js .pagina.pasada{transform:rotateY(-115deg);opacity:0;visibility:hidden}
+    .foto{flex:1;min-height:0;display:flex;flex-direction:column}
+    .foto button{flex:1;min-height:0}
+    .foto img{height:100%;object-fit:cover}
+    .foto figcaption{padding-top:16px;text-align:center;font-size:20px;line-height:1.3;font-style:italic}
+    .tapa{justify-content:center;text-align:center}
+    .tapa h1{font-size:clamp(34px,9.6vw,50px);line-height:1.12}
+    .tapa p{margin-top:16px;font-size:21px;font-style:italic;color:var(--acento)}
+    .carta{overflow-y:auto;overscroll-behavior:contain;font-size:clamp(16px,2.35svh,19px);line-height:1.5;padding:24px 26px}
+    .carta::before,.carta::after{content:"";flex:1}
+    .carta h2{font-size:1.5em;line-height:1.15;margin-bottom:.7em;color:var(--acento)}
+    .carta p + p{margin-top:.8em}
+    .pasos{display:none;align-items:center;justify-content:space-between;width:min(100%,76svh*.72,520px);font-size:18px}
+    .js .pasos{display:flex}
+    .pasos button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;transition:opacity .2s}
+    .pasos button:disabled{opacity:.3;cursor:default}
+    .pasos svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .pasos:focus-within :focus-visible{outline-color:var(--tinta)}
+    @media(max-height:520px){.js .libro,.pasos{width:min(100%,330px)}}
+  </style>
 </head>
-
 <body>
-
-<div class="book">
-
-<!-- PAGINA 1 -->
-
-<div class="page" id="p1" style="z-index:4;">
-
-<div class="front cover">
-
-<div class="page-content">
-
-<h2>LO QUE MI REINA PIDE</h2>
-
-<p>Mi reina lo recibe</p>
-
-</div>
-
-</div>
-
-<div class="back">
-
-<div class="page-content">
-
-<img src="img/1.jpeg" alt="Recuerdo 1 de nosotros">
-
-<p>Otro recuerdo hermoso juntos</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PAGINA 2 -->
-
-<div class="page" id="p2" style="z-index:3;">
-
-<div class="front">
-
-<div class="page-content">
-
-<img src="img/2.jpeg" alt="Recuerdo 2 de nosotros">
-
-<p>Haciendo segundo a sus locuras</p>
-
-</div>
-
-</div>
-
-<div class="back">
-
-<div class="page-content">
-
-<img src="img/3.jpeg" alt="Recuerdo 3 de nosotros">
-
-<p>Cada foto es un recuerdo bello</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PAGINA 3 -->
-
-<div class="page" id="p3" style="z-index:2;">
-
-<div class="front">
-
-<div class="page-content">
-
-<img src="img/4.jpeg" alt="Recuerdo 4 de nosotros">
-
-<p>Siempre habrá nuevos recuerdos por crear</p>
-
-</div>
-
-</div>
-
-<div class="back">
-
-<div class="page-content">
-
-<img src="img/5.jpeg" alt="Recuerdo 5 de nosotros">
-
-<p>Gracias por cada momento vivido.</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PAGINA 4 -->
-
-<div class="page" id="p4" style="z-index:1;">
-
-<div class="front">
-
-<div class="page-content">
-
-<img src="img/6.jpeg" alt="Recuerdo 6 de nosotros">
-
-<p>La princesa mas hermosa</p>
-
-</div>
-
-</div>
-
-<div class="back">
-
-<div class="page-content">
-
-<img src="img/7.jpeg" alt="Recuerdo 7 de nosotros">
-
-<p>La mas consentida y mimada</p>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- PAGINA FINAL -->
-
-<div class="page" id="p5" style="z-index:0;">
-
-<div class="front">
-
-<div class="page-content">
-
-<img src="img/8.jpeg" alt="Recuerdo 8 de nosotros">
-
-<p>Mi mujer</p>
-
-</div>
-
-</div>
-
-<div class="back cover">
-
-<div class="page-content">
-
-<h3>❤️ FELICES 7 MESES MI AMOR ❤️</h3>
-
-<p>
-Hoy cumplimos 7 meses mi amor,
-estos días han sido maravillosos y solo espero que sigamos compartiendo muchísimos más.
-
-Me sorprende lo rápido que se ha pasado el tiempo.
-
-Cada día a su lado es un regalo y me siento muy afortunado de tenerla en mi vida.
-
-Gracias por ser tan especial y por hacerme tan feliz.
-
-La quiero con todo mi corazón.
-
-Feliz mesiversario mi reina ❤️
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- BOTONES -->
-
-<div class="controls">
-
-<button type="button" id="anterior" onclick="prevPage()">⬅ Anterior</button>
-
-<button type="button" id="siguiente" onclick="nextPage()">Siguiente ➜</button>
-
-</div>
-
-
-<script>
-
-const pages=document.querySelectorAll(".page");
-
-const book=document.querySelector(".book");
-
-/* En el celular en vertical solo cabe una pagina: se mira un lado a la vez */
-const unaPagina=matchMedia("(max-width:700px) and (orientation:portrait)");
-
-let currentPage=0;
-
-let izquierda=false;
-
-function pintar(){
-
-book.classList.toggle("izquierda",izquierda);
-
-document.getElementById("anterior").disabled=currentPage===0;
-
-document.getElementById("siguiente").disabled=currentPage===pages.length;
-
-}
-
-/* SIGUIENTE */
-
-function nextPage(){
-
-if(currentPage>=pages.length) return;
-
-if(unaPagina.matches && izquierda){
-
-izquierda=false;
-
-}else{
-
-pages[currentPage].classList.add("flipped");
-
-pages[currentPage].style.zIndex=currentPage;
-
-currentPage++;
-
-izquierda=true;
-
-}
-
-pintar();
-
-}
-
-/* ANTERIOR */
-
-function prevPage(){
-
-if(currentPage<=0) return;
-
-if(unaPagina.matches && !izquierda){
-
-izquierda=true;
-
-}else{
-
-currentPage--;
-
-pages[currentPage].classList.remove("flipped");
-
-pages[currentPage].style.zIndex=
-100-currentPage;
-
-izquierda=false;
-
-}
-
-pintar();
-
-}
-
-/* DESLIZAR CON EL DEDO */
-
-let inicioX=0;
-
-book.addEventListener("touchstart",e=>{inicioX=e.touches[0].clientX;},{passive:true});
-
-book.addEventListener("touchend",e=>{
-
-const d=e.changedTouches[0].clientX-inicioX;
-
-if(d<-45) nextPage();
-
-if(d>45) prevPage();
-
-},{passive:true});
-
-pintar();
-
-</script>
-
+  <main class="libro" id="libro">
+      <div class="pagina tapa"><h1>Lo que mi reina pide</h1><p>mi reina lo recibe</p></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos de pie junto al agua verde"><img src="img/1.jpeg" width="780" height="1040" alt="Los dos de pie junto al agua verde" style="object-position:50% 0%" decoding="async"></button><figcaption>Otro recuerdo hermoso juntos</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><img src="img/2.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" style="object-position:50% 0%" decoding="async"></button><figcaption>Haciendo segundo a sus locuras</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos de noche en la feria"><img src="img/3.jpeg" width="960" height="1280" alt="Los dos de noche en la feria" style="object-position:50% 0%" loading="lazy" decoding="async"></button><figcaption>Cada foto es un recuerdo bello</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados junto al mural"><img src="img/4.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" style="object-position:50% 0%" loading="lazy" decoding="async"></button><figcaption>Siempre habrá nuevos recuerdos por crear</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><img src="img/5.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" style="object-position:37% 50%" loading="lazy" decoding="async"></button><figcaption>Gracias por cada momento vivido</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><img src="img/6.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" style="object-position:50% 3%" loading="lazy" decoding="async"></button><figcaption>La princesa más hermosa</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Ella abrazándolo por la espalda de noche"><img src="img/7.jpeg" width="960" height="1280" alt="Ella abrazándolo por la espalda de noche" style="object-position:50% 50%" loading="lazy" decoding="async"></button><figcaption>La más consentida y mimada</figcaption></figure></div>
+      <div class="pagina"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo dentro del agua"><img src="img/8.jpeg" width="960" height="1280" alt="Los dos sonriendo dentro del agua" style="object-position:50% 97%" loading="lazy" decoding="async"></button><figcaption>Mi mujer</figcaption></figure></div>
+      <div class="pagina carta" tabindex="-1">
+      <h2>Felices 7 meses, mi amor ❤️</h2>
+      <p>Hoy cumplimos 7 meses mi amor, estos días han sido maravillosos y solo espero que sigamos compartiendo muchísimos más.</p>
+      <p>Me sorprende lo rápido que se ha pasado el tiempo. Cada día a su lado es un regalo y me siento muy afortunado de tenerla en mi vida.</p>
+      <p>Gracias por ser tan especial y por hacerme tan feliz. La quiero con todo mi corazón. Feliz mesiversario mi reina ❤️</p>
+      </div>
+  </main>
+  <div class="pasos">
+    <button type="button" id="atras" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <p id="pagina" aria-live="polite"></p>
+    <button type="button" id="adelante" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+
+  <dialog class="visor" id="visor" aria-label="Nuestras fotos en grande">
+    <div class="pista" id="pista" tabindex="0" aria-label="Deslice para ver más fotos"></div>
+    <button class="mando cerrar" type="button" id="cerrar" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="mando antes" type="button" id="antes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <button class="mando luego" type="button" id="luego" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    document.documentElement.classList.add('js');
+
+    /* Visor: toque una foto para verla en grande */
+    const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
+    let actual = 0, espera;
+    fotos.forEach((f, i) => {
+      const de = f.querySelector('img'), s = document.createElement('figure'), pie = document.createElement('figcaption'), img = new Image(de.width, de.height);
+      img.alt = de.alt; img.loading = 'lazy'; img.src = de.getAttribute('src');
+      pie.textContent = f.querySelector('figcaption')?.textContent ?? '';
+      s.append(img, pie); pista.append(s);
+      f.querySelector('button')?.addEventListener('click', () => verFoto(i));
+    });
+    function pintar(i) {
+      actual = i; $('cuenta').textContent = `${i + 1} de ${fotos.length}`;
+      $('antes').disabled = i === 0; $('luego').disabled = i === fotos.length - 1;
+    }
+    function ir(i, suave) {
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+      pintar(i);
+    }
+    function verFoto(i) { visor.showModal(); ir(i, false); }
+    pista.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { if (visor.open) pintar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 90);
+    }, { passive: true });
+    $('antes').onclick = () => ir(actual - 1, true);
+    $('luego').onclick = () => ir(actual + 1, true);
+    $('cerrar').onclick = () => visor.close();
+    visor.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1, true); }
+    });
+    addEventListener('resize', () => { if (visor.open) ir(actual, false); });
+    document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
+
+    /* Pasar paginas: botones, flechas o el dedo */
+    const paginas = [...document.querySelectorAll('.pagina')];
+    let p = 0;
+    function pagina(i) {
+      p = Math.max(0, Math.min(paginas.length - 1, i));
+      paginas.forEach((e, k) => {
+        e.style.zIndex = paginas.length - k;
+        e.classList.toggle('pasada', k < p); e.classList.toggle('lejos', k > p + 1 || k < p); e.inert = k !== p;
+      });
+      $('pagina').textContent = p === 0 ? 'Pase la página' : p === paginas.length - 1 ? 'Fin' : `${p} de ${paginas.length - 2}`;
+      $('atras').disabled = p === 0; $('adelante').disabled = p === paginas.length - 1;
+    }
+    $('atras').onclick = () => pagina(p - 1);
+    $('adelante').onclick = () => pagina(p + 1);
+    paginas[0].onclick = () => pagina(1);
+    addEventListener('keydown', e => { if (visor.open) return; if (e.key === 'ArrowRight') pagina(p + 1); if (e.key === 'ArrowLeft') pagina(p - 1); });
+    let x0 = null, y0 = 0;
+    $('libro').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    $('libro').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) pagina(p + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    pagina(0);
+  </script>
 </body>
 </html>
