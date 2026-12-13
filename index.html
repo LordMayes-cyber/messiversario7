@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Libro de Fotos Responsivo</title>
+<meta name="theme-color" content="#f3e8dc">
+<title>Felices 7 meses, mi amor ❤️</title>
 
 <style>
 
@@ -19,6 +20,7 @@ body{
     min-height:100vh;
 
     display:flex;
+    flex-direction:column;
     justify-content:center;
     align-items:center;
 
@@ -200,13 +202,7 @@ p{
 
 .controls{
 
-    position:absolute;
-
-    width:100%;
-
-    left:0;
-
-    bottom:-75px;
+    margin-top:32px;
 
     display:flex;
 
@@ -330,17 +326,106 @@ h3{
 
 }
 
-.controls{
+}
 
-    bottom:-65px;
+button{
 
-    gap:10px;
+    touch-action:manipulation;
+
+}
+
+button:disabled{
+
+    opacity:.35;
+
+    cursor:default;
+
+}
+
+/* CELULAR EN VERTICAL: UNA PAGINA A LA VEZ, A TODO EL ANCHO */
+
+@media(max-width:700px) and (orientation:portrait){
+
+.book{
+
+    flex-shrink:0;
+
+    width:184vw;
+
+    aspect-ratio:184/122;
+
+    transform:translateX(-25%);
+
+    transition:transform .9s;
+
+}
+
+.book.izquierda{
+
+    transform:translateX(25%);
+
+}
+
+.page-content{
+
+    padding:20px;
+
+}
+
+img{
+
+    height:74%;
+
+}
+
+p{
+
+    margin-top:12px;
+
+    font-size:18px;
+
+}
+
+h2{
+
+    font-size:28px;
+
+}
+
+h3{
+
+    font-size:20px;
+
+}
+
+#p5 .back p{
+
+    font-size:16px;
+
+    line-height:1.6;
+
+    text-align:left;
+
+    text-align-last:left;
 
 }
 
 button{
 
-    padding:8px 14px;
+    padding:13px 22px;
+
+    font-size:16px;
+
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+.page,
+.book{
+
+    transition-duration:.01s;
 
 }
 
@@ -373,7 +458,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/1.jpeg">
+<img src="img/1.jpeg" alt="Recuerdo 1 de nosotros">
 
 <p>Otro recuerdo hermoso juntos</p>
 
@@ -392,7 +477,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/2.jpeg">
+<img src="img/2.jpeg" alt="Recuerdo 2 de nosotros">
 
 <p>Haciendo segundo a sus locuras</p>
 
@@ -404,7 +489,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/3.jpeg">
+<img src="img/3.jpeg" alt="Recuerdo 3 de nosotros">
 
 <p>Cada foto es un recuerdo bello</p>
 
@@ -423,7 +508,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/4.jpeg">
+<img src="img/4.jpeg" alt="Recuerdo 4 de nosotros">
 
 <p>Siempre habrá nuevos recuerdos por crear</p>
 
@@ -435,7 +520,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/5.jpeg">
+<img src="img/5.jpeg" alt="Recuerdo 5 de nosotros">
 
 <p>Gracias por cada momento vivido.</p>
 
@@ -454,7 +539,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/6.jpeg">
+<img src="img/6.jpeg" alt="Recuerdo 6 de nosotros">
 
 <p>La princesa mas hermosa</p>
 
@@ -466,7 +551,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/7.jpeg">
+<img src="img/7.jpeg" alt="Recuerdo 7 de nosotros">
 
 <p>La mas consentida y mimada</p>
 
@@ -485,7 +570,7 @@ button{
 
 <div class="page-content">
 
-<img src="img/8.jpeg">
+<img src="img/8.jpeg" alt="Recuerdo 8 de nosotros">
 
 <p>Mi mujer</p>
 
@@ -520,16 +605,15 @@ Feliz mesiversario mi reina ❤️
 
 </div>
 
+</div>
 
 <!-- BOTONES -->
 
 <div class="controls">
 
-<button onclick="prevPage()">⬅ Anterior</button>
+<button type="button" id="anterior" onclick="prevPage()">⬅ Anterior</button>
 
-<button onclick="nextPage()">Siguiente ➜</button>
-
-</div>
+<button type="button" id="siguiente" onclick="nextPage()">Siguiente ➜</button>
 
 </div>
 
@@ -538,13 +622,36 @@ Feliz mesiversario mi reina ❤️
 
 const pages=document.querySelectorAll(".page");
 
+const book=document.querySelector(".book");
+
+/* En el celular en vertical solo cabe una pagina: se mira un lado a la vez */
+const unaPagina=matchMedia("(max-width:700px) and (orientation:portrait)");
+
 let currentPage=0;
+
+let izquierda=false;
+
+function pintar(){
+
+book.classList.toggle("izquierda",izquierda);
+
+document.getElementById("anterior").disabled=currentPage===0;
+
+document.getElementById("siguiente").disabled=currentPage===pages.length;
+
+}
 
 /* SIGUIENTE */
 
 function nextPage(){
 
-if(currentPage<pages.length){
+if(currentPage>=pages.length) return;
+
+if(unaPagina.matches && izquierda){
+
+izquierda=false;
+
+}else{
 
 pages[currentPage].classList.add("flipped");
 
@@ -552,7 +659,11 @@ pages[currentPage].style.zIndex=currentPage;
 
 currentPage++;
 
+izquierda=true;
+
 }
+
+pintar();
 
 }
 
@@ -560,7 +671,13 @@ currentPage++;
 
 function prevPage(){
 
-if(currentPage>0){
+if(currentPage<=0) return;
+
+if(unaPagina.matches && !izquierda){
+
+izquierda=true;
+
+}else{
 
 currentPage--;
 
@@ -569,9 +686,31 @@ pages[currentPage].classList.remove("flipped");
 pages[currentPage].style.zIndex=
 100-currentPage;
 
-}
+izquierda=false;
 
 }
+
+pintar();
+
+}
+
+/* DESLIZAR CON EL DEDO */
+
+let inicioX=0;
+
+book.addEventListener("touchstart",e=>{inicioX=e.touches[0].clientX;},{passive:true});
+
+book.addEventListener("touchend",e=>{
+
+const d=e.changedTouches[0].clientX-inicioX;
+
+if(d<-45) nextPage();
+
+if(d>45) prevPage();
+
+},{passive:true});
+
+pintar();
 
 </script>
 
